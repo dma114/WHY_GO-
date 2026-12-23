@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0807">
+<title>歪果 Why Go? 邀請函</title>
+<meta name="claude:search" content="《歪果 Why Go?》期末聯合展覽的手機直式電子邀請函。封面輸入姓名後，進入暗色舞台，同學的大頭拼貼排成弧形輪播，左右箭頭或滑動切換，聚光燈照在中間那位，會跟著游標或手指微微 3D 轉動。往下滑是頭貼橫條隨機混搭的展覽介紹、展場與校園地圖、參觀資訊與寫著收件人姓名的專屬邀請卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;900&display=swap" rel="stylesheet">
+<script>
+/* ===================== 展覽資訊：只要改這裡 ===================== */
+window.CONFIG = {
+  titleEn:  "WHY GO?",
+  titleZh:  "歪果",
+  subtitle: "數位多媒體設計學系 114級聯合展覽",
+  dateShort:"2027.01.04 — 01.06",
+  addrShort:"世新大學 LVS 智能拍攝基地",
+  days: [   // 每日時間
+    ["1/4（一）", "13:00 — 17:00", "開幕茶會"],
+    ["1/5（二）", "11:00 — 17:00", ""],
+    ["1/6（三）", "10:00 — 12:00", ""]
+  ],
+  place:    "世新大學 LVS 智能拍攝基地",
+  address:  "臺北市文山區試院里木柵路一段17巷1號",
+  host:     "世新大學 數位多媒體設計學系",
+  intro:    "歪，為不正，也是片刻的倚靠與休息。\n果，為結果，也是想法成形並得以實現的模樣。\n在不同的起點出發，在嘗試、偏離與停留之間找尋各自的歪果。",
+  slogan:   "歪出自己的方式，果出自己的道路。",
+  message:  "誠摯邀請您蒞臨《歪果 Why Go?》\n數位多媒體設計學系期末聯合展覽。",
+  info: [
+    ["需要報名嗎？", "免費入場，不需報名，展期內隨時歡迎。"],
+    ["交通方式", "可搭捷運綠線至景美捷運站，2 號出口走至公車站牌「景美國中」。\n可搭乘 251、251區間車、253、660、660區間車、666、棕6、棕12、棕22 公車至「世新大學站」。"],
+    ["開幕活動", "1/4（一）13:00 開幕茶會，歡迎蒞臨與我們一起揭開《歪果 Why Go?》。"],
+    ["關注我們", "果，在不同時節成熟，\n彼此滋養，在此結果，\n歡迎關注未來的果，生出新芽，擁有不同面貌。", "ig-qr.png"]
+  ],
+  // ABOUT 頭貼混搭：每欄切成不規則的方塊，每塊放不同同學的同一個位置
+  pieces: 11,        // 每欄大約幾塊
+  mixSpeed: 140,     // 每隔幾毫秒換一塊
+  relayout: 2600,    // 每隔幾毫秒重新切一次方塊
+  // 頭貼在 ABOUT 裡放大顯示臉部；要調整取景改 .mix .inner 的 width / left / top
+  venueText: "展場介紹（之後補上）",
+  calStart: "20270104T130000", calEnd: "20270104T170000",
+  submitUrl: "",
+  // 寄信（EmailJS）：照 README「寄信設定」填這三個值就會真的寄出；留空則不寄。
+  emailjs: { publicKey: "", serviceId: "", templateId: "" },
+  // 信裡「名字」連回的主網站網址；留空會自動用目前網站網址
+  inviteUrl: "",
+  // 信裡「開啟我的專屬邀請函」按鈕的網址（切水果專屬邀請函）；留空會自動用「主網站網址/ticket/」
+  ticketUrl: "",
+  // 「查看地圖」按鈕連結
+  mapUrl: "https://maps.app.goo.gl/eDw9RCqcxm8uWuGC7"
+};
+</script>
+<script src="portraits.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{--bg:#f1efec;--ink:#1b1716;--dim:#7a716e;--red:#c8102e;--hot:#c8102e;--line:rgba(27,23,22,.16);--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"Noto Sans TC",system-ui,sans-serif;--disp:"Archivo","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body{overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.disp{font-family:var(--disp);font-style:italic;font-weight:900;letter-spacing:-.01em;line-height:.92;text-transform:uppercase}
+
+/* ---------- 封面 ---------- */
+#cover{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(30px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 60% at 50% 0%,#3a0d15 0%,var(--bg) 65%);transition:opacity .6s, transform .8s cubic-bezier(.7,0,.3,1)}
+#cover.out{opacity:0;transform:translateY(-6%);pointer-events:none}
+#cover .lamp{width:150px;height:18px;margin:0 auto;border-radius:50%;background:radial-gradient(#fff 0,#c9bfb9 40%,#333 75%);box-shadow:0 0 40px 8px rgba(255,230,220,.35)}
+#cover .logo{display:block;height:min(34vh,300px);margin:6vh auto 0}
+#cover .sub{text-align:center;margin-bottom:24px}
+#cover h1 small{display:block;font-family:var(--sans);font-style:normal;font-weight:900;font-size:.62em;color:var(--hot);margin-top:12px;letter-spacing:.08em}
+#cover .sub{color:var(--dim);margin-top:12px;letter-spacing:.2em;font-size:14px}
+form{display:grid;gap:16px}
+label{font-size:13px;color:var(--dim);letter-spacing:.15em}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:var(--ink);background:rgba(255,255,255,.06);
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;outline:none}
+input:focus{border-color:var(--hot)}
+input::placeholder{color:#6d625e}
+.err{min-height:20px;font-size:13px;color:var(--hot)}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:900;letter-spacing:.3em;text-decoration:none}
+.btn:active{background:var(--hot);color:#fff}
+
+/* ---------- 上方列 ---------- */
+#main{display:none}#main.show{display:block}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;font-size:12px;
+  background:linear-gradient(var(--bg) 55%,transparent)}
+.bar .l{color:var(--ink)}.bar .r{text-align:right;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .c{font-family:var(--disp);font-style:italic;font-weight:900;font-size:15px;line-height:.9;text-align:center}
+.bar small{display:block;color:var(--dim);font-size:10px;letter-spacing:.15em}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--ink);z-index:21;width:0;box-shadow:0 0 8px #fff}
+
+/* ---------- 輪播舞台 ---------- */
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;
+  background:radial-gradient(60% 45% at 50% 30%,rgba(255,240,232,.16),transparent 70%),
+             linear-gradient(#0b0807 0%,#1a1614 60%,#2a2523 100%)}
+.stage .lamp{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);width:130px;height:16px;border-radius:50%;
+  background:radial-gradient(#fff 0,#cfc6c0 40%,#2a2a2a 78%);box-shadow:0 0 50px 12px rgba(255,236,228,.3);z-index:3}
+.stage .beam{position:absolute;left:50%;top:calc(78px + env(safe-area-inset-top));transform:translateX(-50%);width:80vw;max-width:460px;height:62%;
+  background:linear-gradient(rgba(255,240,232,.22),rgba(255,240,232,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none;z-index:1;transition:opacity .4s}
+.track{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.item{position:absolute;left:50%;top:48%;width:var(--hw);aspect-ratio:1414/1760;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s,opacity .7s;will-change:transform}
+.item{perspective:900px}
+.item .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.item.on .tilt{animation:float 5s ease-in-out infinite}
+.item.on.live .tilt{animation:none;transition:transform .12s linear}
+@keyframes float{50%{transform:translateY(-8px) rotateY(4deg) rotateX(-2deg)}}
+.item .shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,30%),rgba(255,255,255,.75),transparent 55%);
+  -webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat}
+.item.on.live .shine{opacity:1}
+.item img{width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.pedestal{position:absolute;left:50%;top:calc(48% + var(--hw) * .47);transform:translateX(-50%);z-index:1;text-align:center;width:80%}
+.pedestal .disc{width:220px;max-width:70vw;height:34px;margin:0 auto -18px;border-radius:50%;
+  background:radial-gradient(#3b3533,#141110 70%);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px var(--glow,rgba(142,26,43,.7))}
+.pedestal .nm{position:relative;font-weight:900;font-size:26px;letter-spacing:.12em;text-shadow:0 2px 12px #000}
+.pedestal .no{font-family:var(--disp);font-style:italic;font-weight:800;font-size:13px;color:var(--dim);letter-spacing:.1em}
+.arrow{position:absolute;top:48%;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(11,8,7,.5);backdrop-filter:blur(6px);display:grid;place-items:center;transform:translateY(40%)}
+.arrow svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;fill:none}
+.arrow.prev{left:12px}.arrow.next{right:12px}
+.arrow:active{background:var(--hot)}
+.scrollhint{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);letter-spacing:.3em;z-index:4}
+.scrollhint i{display:block;font-style:normal;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ---------- 介紹 ---------- */
+.intro{position:relative;min-height:100svh;padding:110px 24px 60px;overflow:hidden;
+  background:radial-gradient(90% 55% at 50% 55%,#c2263c 0%,#6e1020 40%,var(--bg) 78%)}
+.intro .tag{display:inline-block;font-size:12px;padding:3px 10px;border:1px solid rgba(255,255,255,.5);letter-spacing:.2em}
+.intro h2{font-size:clamp(44px,13vw,72px);margin:16px 0 18px}
+.intro p{white-space:pre-line;max-width:34em;color:#f3dcd8;line-height:1.9}
+.intro .slogan{margin-top:16px;font-weight:900;font-size:18px;color:#fff}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:30px -24px 0;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.mix .col{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111}
+.mix .inner{position:absolute;width:170%;left:-35%;top:-30%;aspect-ratio:1414/1760}
+.mix .band{position:absolute;overflow:hidden;outline:1px solid rgba(0,0,0,.35)}
+.mix .band img{position:absolute;max-width:none}
+.mixcap{display:flex;justify-content:space-between;font-size:12px;color:#f3dcd8;letter-spacing:.2em;margin-top:10px}
+.venue{padding:70px 24px 20px}
+.venue h3{font-size:clamp(34px,10vw,52px);margin-bottom:6px}
+.venue .sub{color:var(--dim);font-size:14px}
+.venue .slot{margin-top:24px;aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--dim);font-size:14px;text-align:center;padding:20px;white-space:pre-line}
+.map{margin:22px 0 0;position:relative;border-radius:16px;overflow:hidden}
+.map img{display:block;width:100%}
+.map .pin{position:absolute;left:89%;top:21%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid var(--hot);animation:pin 1.4s ease-out infinite}
+@keyframes pin{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.map figcaption{position:absolute;left:10px;bottom:10px;background:var(--hot);color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;font-weight:500}
+.notice{margin:26px 24px 0;padding:16px 18px;border:1.5px solid var(--hot);border-radius:14px;background:rgba(224,52,75,.08)}
+.notice b{display:block;color:var(--hot);letter-spacing:.2em;font-size:14px;margin-bottom:6px}
+.notice ul{margin:0;padding-left:1.2em;line-height:1.9}
+.campus{padding:50px 24px 0}
+.campus h3{font-size:clamp(34px,10vw,52px);margin-bottom:6px}
+.campus .sub{color:var(--dim);font-size:14px}
+.route{margin-top:14px;color:var(--dim);font-size:14px;line-height:1.8}
+.route b{color:var(--ink);font-weight:500}
+.marquee{overflow:hidden;white-space:nowrap;padding:26px 0;border-block:1px solid var(--line)}
+.marquee div{display:inline-block;font-size:clamp(48px,16vw,96px);animation:mq 18s linear infinite;
+  color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.marquee b{color:var(--hot);-webkit-text-stroke:0;font-weight:inherit}
+.marquee img{height:clamp(40px,12vw,76px);width:auto;margin-right:clamp(28px,8vw,56px);vertical-align:middle}
+.intro h2 img{display:block;width:min(100%,520px);height:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 全員斜排 ---------- */
+.lineup{padding:60px 0 50px;background:linear-gradient(var(--bg),#1d1917)}
+.lineup h3,.info h3{padding:0 24px;font-size:clamp(34px,10vw,52px);margin-bottom:6px}
+.lineup .sub,.info .sub{padding:0 24px;color:var(--dim);font-size:14px}
+.belt{margin:0 -30%;padding:70px 0 50px;transform:rotate(-8deg);overflow:hidden}
+.lineup{overflow:hidden;overflow:clip}
+.beltwrap{margin-top:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.ticket .serial .dept{height:30px;width:auto;opacity:.9}
+.belt div{display:flex;gap:6px;width:max-content;animation:mq 40s linear infinite}
+.belt img{height:190px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+
+/* ---------- 參觀資訊 ---------- */
+.info{padding:70px 0 30px}
+.facts{margin:26px 24px 0;display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);display:grid;grid-template-columns:76px 1fr;padding:14px 0;gap:10px}
+.facts .day{display:block;background:none;padding:0 0 4px}.facts .day b{display:block;font-weight:500;color:var(--hot);font-size:14px}
+.facts dt{color:var(--dim);font-size:13px;letter-spacing:.15em;padding-top:2px}
+details{margin:0 24px;border-bottom:1px solid var(--line)}
+details:first-of-type{margin-top:26px}
+summary{list-style:none;padding:18px 30px 18px 0;font-weight:500;position:relative;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--hot);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--dim);white-space:pre-line}
+details p.qr{display:flex;align-items:center;gap:18px}
+details p.qr img{flex:none;display:block;width:min(42vw,200px);height:auto;margin:4px 0 6px;border:1.5px solid var(--ink);background:#fff;padding:8px}
+details p.qr span{color:var(--ink);line-height:1.9;font-size:14px;letter-spacing:.04em}
+details p.qr a{flex:none;color:inherit}
+details p.qr .ig{display:block;font-family:var(--mono);font-size:18px;font-weight:600;color:var(--red);letter-spacing:0;margin-bottom:8px;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+
+/* ---------- 邀請卡 ---------- */
+.ticket{margin:40px 18px 30px;border-radius:22px;padding:30px 24px 26px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 80% at 100% 0%,#c2263c,#5a0d19 60%,#2a0710)}
+
+.ticket .to{font-size:13px;letter-spacing:.3em;opacity:.8}
+.ticket .name{font-size:clamp(36px,11vw,54px);font-weight:900;line-height:1.15;margin:4px 0 10px;word-break:break-all}
+.ticket .msg{white-space:pre-line;opacity:.92}
+.ticket .tklogo{position:absolute;right:22px;top:26px;height:120px;opacity:.95}
+.ticket .name,.ticket .msg{padding-right:72px}
+.ticket .disp{font-size:clamp(20px,6.4vw,28px);margin-top:22px}
+.ticket .stub{margin:30px -24px 0;padding:22px 24px 0;border-top:2px dashed rgba(255,255,255,.35);display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}
+.ticket .stub span{white-space:pre-line}
+.ticket .stub small{display:block;font-size:11px;letter-spacing:.2em;opacity:.7}
+.ticket .serial{margin-top:20px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--disp);font-style:italic;font-weight:800;font-size:13px;opacity:.75}
+.actions{display:grid;gap:10px;margin:0 18px}
+.actions .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer{text-align:center;color:var(--dim);font-size:12px;padding:30px 0 calc(40px + env(safe-area-inset-bottom));letter-spacing:.2em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= 海報風格（白紙＋紅＋像素） ================= */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.16;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.disp{font-style:normal;font-weight:900;letter-spacing:.02em}
+#cover{background:var(--bg)}
+#cover .lamp,.stage .lamp,.stage .beam{display:none}
+#cover .tagline{color:var(--red);font-size:11px;letter-spacing:.32em;text-align:center;line-height:1.7}
+#cover .logo{margin-top:5vh}
+input{background:#fff;border:1.5px solid var(--ink);border-radius:0}
+input::placeholder{color:#a69d99}
+.btn{border-radius:0;background:var(--red);color:#fff}
+.btn:active{background:var(--ink)}
+.actions .ghost{border-color:var(--ink)}
+.bar .c{color:var(--red);font-style:normal}
+.bar .c img{display:block;height:38px;width:auto;margin:0 auto}
+.bar small{font-family:var(--mono)}
+.progress{background:var(--red);box-shadow:none;height:3px}
+.stage{background:var(--bg)}
+.item img{filter:drop-shadow(0 18px 18px rgba(40,20,20,.28))}
+.item .ext{position:absolute;inset:0;display:none}
+.item .ext img{filter:brightness(.42) saturate(1.4) sepia(.3) hue-rotate(-20deg)}
+.item.on .ext{display:block}
+.item .px{position:absolute;inset:0;display:none;image-rendering:pixelated;transform:translateZ(26px);transition:clip-path .25s steps(3)}
+.item.on .px{display:block}
+.item .px img{filter:none;image-rendering:pixelated}
+@keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(3deg)}50%{transform:translateY(-10px) rotateY(14deg) rotateX(-3deg)}}
+.pedestal .disc{width:200px;height:22px;margin:0 auto;border-radius:0;background:none;box-shadow:none;
+  background-image:linear-gradient(90deg,transparent 0 8%,rgba(27,23,22,.22) 8% 92%,transparent 92%);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px),repeating-linear-gradient(#000 0 6px,transparent 6px 8px);-webkit-mask-composite:source-in;mask-composite:intersect;
+  mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px),repeating-linear-gradient(#000 0 6px,transparent 6px 8px)}
+.arrow{background:var(--bg);border:1.5px solid var(--ink);border-radius:0;backdrop-filter:none}
+.arrow:active{background:var(--red)}.arrow:active svg{stroke:#fff}
+.note{position:absolute;font:11px/1.3 var(--mono);color:var(--ink);opacity:.75;white-space:nowrap;pointer-events:none;z-index:1}
+.note.r{color:var(--red)}
+.note i{display:inline-block;width:40px;border-top:1px dashed currentColor;vertical-align:middle;margin:0 6px}
+.pix{position:absolute;pointer-events:none;z-index:3}
+.pix b{position:absolute;width:var(--s);height:var(--s);background:var(--c);animation:blink var(--d) steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{background:var(--bg)}
+.intro .tag{border-color:var(--ink)}
+.intro h2{color:var(--red)}
+.intro p{color:var(--ink)}
+.intro .slogan{color:var(--red)}
+.mix{background:#e4e0dc;box-shadow:none;border-block:1.5px solid var(--ink)}
+.mix .col{background:#e9e6e2}
+.mix .band{outline:1px solid rgba(27,23,22,.25)}
+.mix .band.pxl img{image-rendering:pixelated}
+.mixcap{color:var(--dim);font-family:var(--mono)}
+.marquee div{-webkit-text-stroke:1.5px var(--ink)}
+.lineup{background:var(--bg)}
+.belt img{filter:drop-shadow(0 8px 10px rgba(40,20,20,.25))}
+.lineup h3,.info h3,.venue h3,.campus h3{color:var(--ink)}
+.venue .slot{border-color:var(--ink);border-radius:0}
+.notice{border-radius:0;background:rgba(200,16,46,.06)}
+.map,.ticket{border-radius:0}
+.ticket{background:var(--red);color:#fff}
+.ticket .stub{border-top-color:rgba(255,255,255,.55)}
+.facts .day b{color:var(--red)}
+footer{font-family:var(--mono);color:var(--red)}
+
+/* ---------- 封面修正＋風格化表單 ---------- */
+#cover{justify-content:flex-start;gap:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+#cover > div:first-child{flex:1 0 auto;display:flex;flex-direction:column}
+#cover > div:first-child .logo{margin-top:auto !important}
+#cover > div:first-child .sub{margin-bottom:auto}
+#cover .logo{height:clamp(120px,24svh,320px);margin:2svh auto 0}
+#cover .sub{margin:16px 0 0}
+#cover > *{width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+#cover .logo{position:relative;z-index:1}
+#cover form{margin-top:auto;flex:none;position:relative;background:#fbfaf8;border:1.5px solid var(--ink);padding:16px 16px 18px;gap:14px;
+  box-shadow:6px 6px 0 var(--red)}
+.fhead{display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.12em;color:var(--red);
+  border-bottom:1px dashed var(--ink);padding-bottom:10px}
+.fld{position:relative}
+.fld label{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--ink);letter-spacing:.12em;font-weight:500}
+.fld label em{font:11px var(--mono);font-style:normal;color:#fff;background:var(--ink);padding:1px 5px;letter-spacing:0}
+.fld label i{font:11px var(--mono);font-style:normal;color:var(--dim);letter-spacing:.15em}
+.fld label small{margin-left:auto;font-size:11px;color:var(--dim);letter-spacing:.05em;font-weight:400}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;max-width:88vw;
+  background:var(--ink);color:#fff;font:12px/1.6 var(--mono);letter-spacing:.04em;padding:10px 16px;opacity:0;transition:.4s;pointer-events:none;border-left:4px solid var(--red)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.belt img{-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
+.fld input{margin-top:4px;background:transparent;border:0;border-bottom:1.5px dashed var(--ink);border-radius:0;
+  padding:10px 2px 8px;font-size:17px;font-family:var(--sans);caret-color:var(--red)}
+.fld input:focus{border-bottom:1.5px solid var(--red);background:linear-gradient(transparent 70%,rgba(200,16,46,.07) 70%)}
+.fld::after{content:"";position:absolute;right:0;bottom:4px;width:6px;height:6px;background:var(--ink);
+  box-shadow:-8px 0 0 var(--red),-8px -8px 0 transparent,0 -8px 0 rgba(27,23,22,.35)}
+.fld:focus-within::after{background:var(--red);box-shadow:-8px 0 0 var(--ink),0 -8px 0 var(--red);animation:blink 1s steps(1) infinite}
+.err{min-height:18px;margin:-4px 0 -6px;font:12px var(--mono);color:var(--red)}
+#cover .btn{display:flex;justify-content:center;gap:10px;padding:15px;letter-spacing:.3em}
+#cover .btn span{letter-spacing:0;transition:transform .2s}
+#cover .btn:active span{transform:translateX(4px)}
+@media (max-height:640px){#cover .logo{height:120px;margin-top:0}}
+.plan{border:0;margin:0;padding:0;min-width:0}
+.plan legend{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--ink);letter-spacing:.12em;font-weight:500;margin-bottom:8px;padding:0}
+.plan legend em{font:11px var(--mono);font-style:normal;color:#fff;background:var(--ink);padding:1px 5px;letter-spacing:0}
+.plan legend i{font:11px var(--mono);font-style:normal;color:var(--dim);letter-spacing:.15em}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plan legend{grid-column:1/-1}
+.plan label{position:relative;cursor:pointer}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 4px;text-align:center;
+  border:1.5px dashed var(--ink);background:transparent;transition:background .2s,color .2s,transform .15s}
+.plan span b{font-size:14px;letter-spacing:.08em}
+.plan span i{font:9px var(--mono);font-style:normal;letter-spacing:.1em;color:var(--dim)}
+.plan input:checked + span{background:var(--ink);color:#fff;border-style:solid;box-shadow:3px 3px 0 var(--red)}
+.plan input:checked + span i{color:#ffb3bf}
+.plan input:focus-visible + span{outline:2px solid var(--red);outline-offset:2px}
+.plan label:active span{transform:translate(1px,1px)}
+.planhint{margin:-4px 0 0;font:12px/1.6 var(--mono);color:var(--dim);min-height:1.6em}
+.later{margin-top:auto;flex:none;position:relative;background:#fbfaf8;border:1.5px solid var(--ink);padding:16px 16px 18px;box-shadow:8px 8px 0 var(--red)}
+.later[hidden],#cover form[hidden]{display:none}
+.later .big{font-size:22px;font-weight:900;margin:16px 0 6px}
+.later p{color:var(--dim);font-size:14px;line-height:1.8;margin:0}
+.later .lbtns{display:grid;gap:10px;margin-top:18px}
+.later .btn{display:flex;justify-content:center;gap:10px;padding:14px;letter-spacing:.2em;font:inherit;font-weight:900;cursor:pointer;border:0;width:100%}
+.later .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ticket .online{display:inline-block;margin-top:10px;font:11px var(--mono);letter-spacing:.2em;border:1px solid rgba(255,255,255,.7);padding:3px 8px}
+
+/* ---------- 響應式：任何螢幕尺寸 ---------- */
+:root{--hw:min(80vw,420px,58svh);--wrap:960px;--gut:max(24px,calc((100vw - var(--wrap)) / 2))}
+@media (min-width:1600px){:root{--hw:min(80vw,520px,58svh);--wrap:1120px}}
+@media (min-width:760px){
+  .intro,.venue,.campus{padding-left:var(--gut);padding-right:var(--gut)}
+  .info{padding-left:max(0px,calc((100vw - var(--wrap)) / 2));padding-right:max(0px,calc((100vw - var(--wrap)) / 2))}
+  .lineup h3,.lineup .sub{padding-left:var(--gut);padding-right:var(--gut)}
+  .intro p{max-width:40em}
+  .mix{max-width:720px;margin:40px auto 0}
+  .mixcap{max-width:720px;margin-left:auto;margin-right:auto}
+  .venue .slot{aspect-ratio:16/9}
+  .ticket{max-width:600px;margin:60px auto 30px}
+  .actions{max-width:600px;margin:0 auto;grid-template-columns:1fr 1fr}
+  .campus img{max-width:100%;display:block;margin-left:auto;margin-right:auto}
+  .bar{padding-left:var(--gut);padding-right:var(--gut)}
+  .belt img{height:clamp(190px,16vw,260px)}
+}
+/* 橫拿手機、矮視窗 */
+@media (max-height:500px) and (orientation:landscape){
+  .stage{min-height:420px}
+  #cover{gap:14px}
+  #cover .logo{height:110px}
+}
+/* 寬而矮的螢幕（橫拿手機、筆電）：封面改左右排 */
+@media (min-width:700px) and (max-height:760px) and (min-aspect-ratio:4/3){
+  #cover{flex-direction:row;align-items:center;justify-content:center;gap:6vw}
+  #cover > div:first-child{flex:none;width:auto;max-width:none;margin:0}
+  #cover > div:first-child .logo{height:min(62svh,360px);margin:0 auto !important}
+  #cover > div:first-child .sub{margin:14px 0 0}
+  #cover form,#cover .later{margin:auto 0;max-width:440px}
+}
+@media (min-height:900px) and (min-width:700px){#cover .logo{height:clamp(150px,30svh,400px)}}
+/* 大螢幕（2K/4K）：封面與票卡等比放大 */
+@media (min-width:1800px) and (min-height:1100px){
+  #cover > *,.ticket,.actions{zoom:1.3}
+  .info,.intro p,.intro .slogan{font-size:1.15em}
+}
+/* 像素校園地圖 */
+.ticket[hidden]{display:none!important}
+.campus .map{max-width:540px;margin:22px auto 0;border:5px solid #aaa6a2;background:#fff;padding:0;overflow:visible}
+.campus .map img{width:100%;height:auto}
+.campus .map .pin{left:88.8%;top:17.8%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:0;border:3px solid var(--red);animation:pxpin 1s steps(2) infinite}
+@keyframes pxpin{50%{transform:scale(1.7);opacity:.35}}
+.campus .map figcaption{left:auto;right:10px;top:auto;bottom:10px;border-radius:0;font:12px var(--mono);letter-spacing:.04em;background:var(--red);padding:5px 9px;box-shadow:3px 3px 0 var(--ink)}
+.campus .route,.campus h3,.campus .sub{max-width:540px;margin-left:auto;margin-right:auto}
+.lineup h3{margin-bottom:0}
+.facts .day{display:grid;grid-template-columns:auto auto 1fr;column-gap:1em;align-items:center;padding:0 0 6px}
+.facts .day b{display:inline-block;justify-self:start;font:500 11px var(--mono);letter-spacing:.06em;color:#fff;background:var(--red);padding:2px 7px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+@media (max-width:440px){.facts .day{grid-template-columns:auto 1fr;row-gap:6px}.facts .day b{grid-column:2}}
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div>
+    <img class="logo" src="logo-cover.webp" alt="歪果 Why Go?">
+    <div class="sub" id="cvSub"></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="fhead"><span>ADMISSION / 入場登記</span><span>No.____</span></div>
+    <div class="fld"><label for="nm"><em>01</em>姓名 <i>NAME</i></label><input id="nm" maxlength="20" placeholder="請輸入您的姓名" autocomplete="name" enterkeyhint="next"></div>
+    <fieldset class="plan" id="plan"><legend><em>02</em>你的安排 <i>PLAN</i></legend>
+      <label><input type="radio" name="plan" value="go" checked><span><b>會到場</b><i>ATTEND</i></span></label>
+      <label><input type="radio" name="plan" value="later"><span><b>稍後再看</b><i>LATER</i></span></label>
+      <label><input type="radio" name="plan" value="no"><span><b>不克出席</b><i>CAN'T MAKE IT</i></span></label>
+    </fieldset>
+    <p class="planhint" id="planHint"></p>
+    <div class="fld" id="emFld"><label for="em"><em>03</em>信箱 <i>E-MAIL</i><small id="emNote">選填・信箱會寄出專屬邀請函</small></label><input id="em" type="email" inputmode="email" placeholder="yourname@gmail.com" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit"><b id="goTxt">開啟邀請函</b> <span>→</span></button>
+  </form>
+  <div class="later" id="later" hidden>
+    <div class="fhead"><span>SAVED FOR LATER / 稍後再看</span><span>✓</span></div>
+    <p class="big">先幫你收好了。</p>
+    <p id="laterMsg"></p>
+    <div class="lbtns">
+      <a class="btn ghost" id="lCal" target="_blank" rel="noopener">加入行事曆提醒</a>
+      <button class="btn ghost" type="button" id="lShare">分享／複製邀請函連結</button>
+      <button class="btn" type="button" id="lNow">現在就看 <span>→</span></button>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <div class="progress" id="prog"></div>
+  <header class="bar">
+    <div class="l"><small>DATE</small><span id="brDate"></span></div>
+    <div class="c"><img src="logo-red.png" alt="歪果 Why Go?"></div>
+    <div class="r"><small>PLACE</small><span id="brAddr"></span></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="lamp"></div><div class="beam" id="beam"></div>
+    <div class="track" id="track"></div>
+    <button class="arrow prev" id="prev" aria-label="上一位"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" id="next" aria-label="下一位"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="pedestal"><div class="disc" id="disc"></div><div class="nm" id="pdName" hidden></div><div class="no" id="pdNo" hidden></div></div>
+    <div class="scrollhint">往下滑<i>↓</i></div>
+  </section>
+
+  <section class="intro">
+    <span class="tag">ABOUT</span>
+    <h2 class="disp" id="inTitle"><img src="title-logo.png" alt="歪果 Why Go?"></h2>
+    <p id="inText"></p><p class="slogan" id="inSlogan"></p>
+    <div class="mix" id="mix"><div class="col"></div><div class="col"></div><div class="col"></div></div>
+    <div class="mixcap"><span>SHUFFLE</span></div>
+  </section>
+
+  <div class="marquee"><div class="disp" id="mq"></div></div>
+
+  <section class="lineup">
+    <h3 class="disp">ALL OF US</h3>
+    <div class="beltwrap"><div class="belt"><div id="belt"></div></div></div>
+  </section>
+
+  <section class="info">
+    <h3 class="disp">VISIT</h3>
+    <div class="sub">參觀資訊</div>
+    <dl class="facts">
+      <div><dt>展期</dt><dd id="fDays"></dd></div>
+      <div><dt>地點</dt><dd><span id="fPlace"></span><br><span id="fAddr" style="color:var(--dim);font-size:14px"></span></dd></div>
+      <div><dt>主辦</dt><dd id="fHost"></dd></div>
+    </dl>
+    <div class="notice"><b>展場提醒</b><ul><li>場內禁止飲食。</li><li>未告示可互動展品，請勿觸摸。</li></ul></div>
+    <div id="faq"></div>
+  </section>
+
+  <section class="ticket" hidden>
+    <div class="to">TO</div>
+    <div class="name" id="tkName"></div>
+    <p class="msg" id="tkMsg"></p>
+    <img class="tklogo" src="logo.png" alt="歪果 Why Go?">
+    <div class="stub">
+      <div><small>DATE</small><span id="tkDate"></span></div>
+      <div><small>TIME</small><span id="tkTime"></span></div>
+      <div style="grid-column:1/-1"><small>PLACE</small><span id="tkPlace"></span></div>
+    </div>
+    <div class="serial"><span id="tkNo"></span><img class="dept" src="dnma.png" alt="世新大學 數位多媒體設計學系"></div>
+  </section>
+  <div class="actions" id="actions"></div>
+  <section class="campus">
+    <h3 class="disp">MAP</h3>
+    <div class="sub">世新大學校園地圖</div>
+    <figure class="map"><img src="campus-pixel.png" alt="世新大學校園地圖，閃爍處為展場：21 智能攝製基地" width="875" height="775"><span class="pin"></span><figcaption>21 智能攝製基地＝展場</figcaption></figure>
+    <p class="route" id="route"></p>
+  </section>
+  <footer>歪出自己的方式，果出自己的道路。</footer>
+</main>
+
+<script>
+{
+const C = window.CONFIG, $ = id => document.getElementById(id);
+const txt = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+let ALL = (window.PORTRAITS || []).filter(p => p && p.src);
+for (let i = ALL.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ALL[i], ALL[j]] = [ALL[j], ALL[i]]; }
+
+// 照片不足時（預覽用），重複同一張當示意
+const DEMO = ALL.length < 7;
+if (DEMO && ALL.length) { const b = ALL.slice(); ALL = []; for (let i = 0; i < 9; i++) ALL.push({...b[i % b.length]}); }
+
+txt("cvSub", C.subtitle);
+txt("brDate", C.dateShort); txt("brAddr", C.addrShort);
+txt("inText", C.intro); txt("inSlogan", C.slogan);
+$("mq").innerHTML = ""; for (let i = 0; i < 6; i++) { $("mq").append(Object.assign(document.createElement("img"), {src: "mq-logo.png", alt: i ? "" : "歪果 Why Go?"})); }
+$("fDays").innerHTML = ""; C.days.forEach(([d, t, n]) => { const r = document.createElement("div"); r.className = "day"; const a = document.createElement("span"), c = document.createElement("span"); a.textContent = d; c.textContent = t; r.append(a, c); if (n) { const b = document.createElement("b"); b.textContent = n; r.append(b); } $("fDays").append(r); }); txt("fPlace", C.place); txt("fAddr", C.address); txt("fHost", C.host);
+txt("tkMsg", C.message);
+txt("tkDate", C.dateShort); txt("tkTime", C.days.map(d => d[0].slice(0,3) + " " + d[1]).join("\n")); txt("tkPlace", C.place);
+$("faq").innerHTML = "";
+C.info.forEach(([q, a, img]) => { const d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("p");
+  s.textContent = q; p.textContent = a; d.append(s, p);
+  if (img) { d.open = true; p.className = "qr"; p.textContent = ""; const t = document.createElement("span"), IG = "https://www.instagram.com/114_not_found/"; const h = Object.assign(document.createElement("a"), {href: IG, target: "_blank", rel: "noopener", className: "ig", textContent: "@114_not_found"}); t.append(h, document.createTextNode(a)); const q = Object.assign(document.createElement("a"), {href: IG, target: "_blank", rel: "noopener"}); q.append(Object.assign(document.createElement("img"), {src: img, alt: "Instagram QR Code：@114_not_found"})); p.append(q, t); }
+  $("faq").append(d); });
+
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+["nm","em"].forEach(id => $(id).addEventListener("focus", e => setTimeout(() => e.target.scrollIntoView({block: "center", behavior: "smooth"}), 300)));
+const qs = new URLSearchParams(location.search);
+$("nm").value = qs.get("name") || store.get("inv_name") || "";
+$("em").value = store.get("inv_email") || "";
+$("nm").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.querySelector('input[name="plan"]:checked').focus(); } });
+
+const PLAN = {
+  go:    { hint: "", note: "選填・信箱會寄出專屬邀請函", btn: "開啟邀請函" },
+  later: { hint: "通勤中、現在不方便看？可以留下信箱收邀請函，或先存下連結，有空再打開。", note: "選填・信箱會寄出專屬邀請函", btn: "先收好，稍後再看" },
+  no:    { hint: "謝謝你告訴我們！還是可以先看看大家的作品與展覽資訊。", note: "選填・信箱會寄出專屬邀請函", btn: "看看大家的作品" }
+};
+const plan = () => (document.querySelector('input[name="plan"]:checked') || {}).value || "go";
+function setPlan(){ const P = PLAN[plan()]; txt("planHint", P.hint); txt("emNote", P.note); txt("goTxt", P.btn); store.set("inv_plan", plan()); }
+document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener("change", setPlan));
+{ const sp = qs.get("plan") || store.get("inv_plan"); const r = sp && document.querySelector(`input[name="plan"][value="${sp}"]`); if (r && sp !== "later") r.checked = true; }
+setPlan();
+function inviteLink(name){ const base = C.inviteUrl || (location.origin + location.pathname); return base + (base.includes("?") ? "&" : "?") + "name=" + encodeURIComponent(name); }
+function calUrl(){ return "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Taipei&text=" + encodeURIComponent("歪果 Why Go? 數位多媒體設計學系 114級聯合展覽") + "&dates=" + C.calStart + "/" + C.calEnd + "&location=" + encodeURIComponent(C.place + " " + C.address); }
+function enter(name, p){
+  txt("tkName", name);
+  const no = p === "no";
+  txt("tkMsg", no ? "謝謝你告訴我們！雖然這次不克出席，仍歡迎在這裡逛逛大家的作品，也歡迎關注 @114_not_found 看後續消息。" : C.message);
+  const tag = document.querySelector(".ticket .online"); if (tag) tag.remove();
+  if (no) $("tkMsg").insertAdjacentHTML("afterend", '<span class="online">ONLINE VISIT ／ 線上參觀</span>');
+  actions(); ticketNo(name);
+  $("main").classList.add("show"); window.scrollTo(0, 0); start();
+  $("cover").classList.add("out"); setTimeout(() => $("cover").style.display = "none", 800);
+}
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("nm").value.trim(), email = $("em").value.trim(), p = plan();
+  if (!name) { txt("err", "請輸入姓名"); $("nm").focus(); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { txt("err", "信箱格式不正確"); $("em").focus(); return; }
+  txt("err", ""); store.set("inv_name", name); store.set("inv_email", email);
+  document.activeElement && document.activeElement.blur();
+  if (email) mail(name, email, p);
+  if (p === "later") {
+    $("f").hidden = true; $("later").hidden = false;
+    txt("laterMsg", email ? "邀請函正在寄到 " + email + "。有空時點信裡的「開啟我的邀請函」就能回來。也可以先加入行事曆提醒自己。" : "可以先複製邀請函連結存到備忘錄或 LINE，或加入行事曆提醒自己，有空再打開。");
+    $("lCal").href = calUrl();
+    $("later").scrollIntoView({block: "end", behavior: "smooth"});
+    return;
+  }
+  enter(name, p);
+});
+$("lNow").addEventListener("click", () => enter($("nm").value.trim(), "later"));
+$("lShare").addEventListener("click", async () => {
+  const link = inviteLink($("nm").value.trim()), data = {title: "歪果 Why Go? 邀請函", text: "歪果 Why Go? 數位多媒體設計學系 114級聯合展覽", url: link};
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(link); toast("已複製邀請函連結，可以貼到備忘錄或 LINE"); }
+  catch (e) { window.prompt("複製這個連結：", link); }
+});
+function hash(s){ let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+// 票號：隨機 0001–9999；同一台裝置、同一個名字再打開時沿用原本的號碼。
+function ticketLink(name, no){ const base = C.ticketUrl || (location.origin + location.pathname.replace(/[^/]*$/, "") + "ticket/");
+  return base + (base.includes("?") ? "&" : "?") + "name=" + encodeURIComponent(name) + (no ? "&no=" + no : ""); }
+function ticketNo(name){
+  let n = store.get("inv_no");
+  if (!n || store.get("inv_no_name") !== name) { n = String(Math.floor(Math.random() * 9999) + 1).padStart(4, "0"); store.set("inv_no", n); store.set("inv_no_name", name); }
+  txt("tkNo", "No." + n); return n;
+}
+// 寄出邀請函信件（EmailJS）。信件樣式與文案在 EmailJS 後台的範本裡（範本原稿：email-template.html）。
+function toast(t, ms = 4200){ let el = $("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.append(el); }
+  el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), ms); }
+function mail(name, email, p){
+  const E = C.emailjs || {};
+  if (!E.publicKey || !E.serviceId || !E.templateId || !window.emailjs) { toast("（預覽）寄信功能尚未設定"); return; }
+  const no = ticketNo(name);
+  toast("正在寄送邀請函到 " + email + " …", 8000);
+  emailjs.send(E.serviceId, E.templateId, {
+    to_name: name, to_email: email, site_link: inviteLink(name), invite_link: ticketLink(name, no), plan: {go: "會到場", later: "稍後再看", no: "不克出席"}[p] || "",
+    ticket_no: no,
+    exhibition: "歪果 Why Go?", dates: C.dateShort, place: C.place, address: C.address
+  }, { publicKey: E.publicKey })
+  .then(() => { toast("邀請函已寄到 " + email + "，記得查看信箱（也可能在垃圾郵件）"); if (!$("later").hidden) txt("laterMsg", "邀請函已寄到 " + email + "（沒看到請找找垃圾郵件）。有空時點信裡的「開啟我的邀請函」就能回來。也可以先加入行事曆提醒自己。"); })
+  .catch(() => toast("寄信失敗，請稍後再試；邀請函內容仍可在本頁查看"));
+}
+function actions(){
+  const box = $("actions"); box.innerHTML = "";
+  const a = (href, t, ghost) => { const el = document.createElement("a"); el.href = href; el.target = "_blank"; el.rel = "noopener"; el.textContent = t; el.className = "btn" + (ghost ? " ghost" : ""); box.append(el); };
+  if (C.calStart && C.calEnd) a(calUrl(), "加入行事曆");
+  if (C.mapUrl) a(C.mapUrl, "查看地圖", true);
+}
+
+/* ===== 弧形輪播 ===== */
+let cur = 0, els = [];
+const GLOWS = ["142,26,43", "120,60,30", "40,70,120", "40,100,70", "110,40,110"];
+function imgEl(p){ const im = new Image(); im.src = p.src; im.alt = p.name || ""; im.decoding = "async"; if (p.hue) im.style.filter = `hue-rotate(${p.hue}deg) drop-shadow(0 24px 30px rgba(0,0,0,.6))`; return im; }
+function start(){
+  const t = $("track"); t.innerHTML = ""; els = [];
+  ALL.forEach(p => { const d = document.createElement("div"); d.className = "item"; const tl = document.createElement("div"); tl.className = "tilt"; const sh = document.createElement("div"); sh.className = "shine"; sh.style.setProperty("--m", `url("${p.src}")`); tl.append(imgEl(p), sh); d.append(tl); t.append(d); els.push(d); });
+  cur = Math.floor(Math.random() * ALL.length);
+  const belt = $("belt"); belt.innerHTML = "";
+  for (let k = 0; k < 2; k++) ALL.forEach(p => belt.append(imgEl(p)));
+  layout(); buildMix();
+}
+/* ===== 立體厚度＋像素 ===== */
+function pixURL(p, cb){
+  if (p._px) return cb(p._px);
+  const im = new Image(); im.onload = () => { try {
+    const w = 36, h = Math.round(w * im.height / im.width), c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage(im, 0, 0, w, h); p._px = c.toDataURL(); cb(p._px); } catch (e) {} }; im.src = p.src;
+}
+function deepen(el, p){
+  if (el._deep) return; el._deep = 1; const t = el.firstChild;
+  for (let k = 12; k >= 1; k--) { const d = document.createElement("div"); d.className = "ext"; d.style.transform = `translateZ(${-k * 3}px)`;
+    const im = new Image(); im.src = p.src; im.alt = ""; d.append(im); t.prepend(d); }
+  pixURL(p, u => { for (let k = 0; k < 2; k++) { const d = document.createElement("div"); d.className = "px"; const im = new Image(); im.src = u; im.alt = ""; d.append(im); t.append(d); } reclip(el); });
+}
+function reclip(el){
+  el.querySelectorAll(".px").forEach(d => { const x = 15 + Math.random() * 50, y = 25 + Math.random() * 45, w = 10 + Math.random() * 22, h = 4 + Math.random() * 12;
+    d.style.clipPath = `inset(${y}% ${100 - x - w}% ${100 - y - h}% ${x}%)`; });
+}
+setInterval(() => { const el = els[cur]; if (el && document.visibilityState === "visible") reclip(el); }, 900);
+function layout(){
+  const n = ALL.length, w = Math.min(innerWidth, 520);
+  els.forEach((el, i) => {
+    let off = i - cur; if (off > n/2) off -= n; if (off < -n/2) off += n;
+    const a = Math.abs(off);
+    const x = off * w * 0.42, y = a * a * 14 - (a ? 10 : 0), r = off * 9, s = a ? Math.max(.42, .68 - a * .07) : 1;
+    el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+    el.style.zIndex = 50 - a; el.classList.toggle("on", !a); if (a) { el.classList.remove("live"); el.firstChild.style.transform = ""; }
+    el.style.opacity = a > 3 ? 0 : 1;
+    el.style.filter = a ? `grayscale(.6) contrast(.9) opacity(${.75 - a * .12})` : "none";
+  });
+  const p = ALL[cur]; deepen(els[cur], p);
+  txt("pdName", p.name || ""); txt("pdNo", DEMO ? "預覽示意" : String(cur + 1).padStart(2, "0") + " / " + n);
+  $("disc").style.setProperty("--glow", `rgba(${GLOWS[cur % GLOWS.length]},.8)`);
+  
+}
+const go = d => { cur = (cur + d + ALL.length) % ALL.length; layout(); if (navigator.vibrate) navigator.vibrate(6); };
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+addEventListener("keydown", e => { if (!$("main").classList.contains("show")) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+let sx = null, sy = 0;
+$("track").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+$("track").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); sx = null; });
+$("track").addEventListener("click", e => { const x = e.clientX / innerWidth; if (x < .3) go(-1); else if (x > .7) go(1); });
+addEventListener("resize", () => els.length && layout());
+/* ===== 中間頭貼跟著游標 / 手指 3D 轉動 ===== */
+let tiltRaf = 0, tx = 0, ty = 0, idleT = 0;
+function tiltTo(cx, cy){
+  const el = els[cur]; if (!el) return;
+  const r = el.getBoundingClientRect();
+  tx = Math.max(-1, Math.min(1, (cx - (r.left + r.width/2)) / (r.width * .8)));
+  ty = Math.max(-1, Math.min(1, (cy - (r.top + r.height/2)) / (r.height * .8)));
+  el.classList.add("live");
+  if (!tiltRaf) tiltRaf = requestAnimationFrame(() => { tiltRaf = 0; const t = el.firstChild;
+    t.style.transform = `rotateY(${tx * 34}deg) rotateX(${-ty * 24}deg) translateZ(30px)`;
+    const sh = t.querySelector(".shine"); sh.style.setProperty("--sx", (50 + tx * 40) + "%"); sh.style.setProperty("--sy", (35 + ty * 40) + "%");
+    t.querySelector(":scope > img").style.filter = `drop-shadow(${-tx * 22}px ${20 - ty * 12}px 16px rgba(40,20,20,.3))`; });
+  clearTimeout(idleT); idleT = setTimeout(untilt, 1800);
+}
+function untilt(){ els.forEach(e => { e.classList.remove("live"); const t = e.firstChild; t.style.transform = ""; t.querySelector(":scope > img").style.filter = ""; }); }
+$("stage").addEventListener("pointermove", e => { if (e.pointerType === "mouse") tiltTo(e.clientX, e.clientY); });
+$("stage").addEventListener("pointerleave", untilt);
+$("track").addEventListener("touchmove", e => tiltTo(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+$("track").addEventListener("touchstart", e => tiltTo(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+/* ===== 海報註記文字＋像素點 ===== */
+const NOTES = ["self...??", "WHO", "error_404", "[un-defined]", "scatter...", "lost_in_mind", "self/self/self", "{NULL}", "me.....end?", "Individuality", "Authenticity", "Uniqueness", "personality", "becoming_"];
+function sprinkle(box, n, top0, top1 = 92){
+  for (let i = 0; i < n; i++) { const d = document.createElement("div"); d.className = "note" + (Math.random() < .3 ? " r" : "");
+    d.style.left = (4 + Math.random() * 70) + "%"; d.style.top = (top0 + Math.random() * (top1 - top0)) + "%";
+    if (Math.random() < .3) d.style.transform = `rotate(${Math.random() < .5 ? -90 : 90}deg)`;
+    const t = NOTES[Math.floor(Math.random() * NOTES.length)]; if (Math.random() < .5) d.append(document.createElement("i"), t); else d.append(t, document.createElement("i"));
+    box.append(d); }
+  for (let i = 0; i < Math.ceil(n / 2); i++) { const c = document.createElement("div"); c.className = "pix";
+    c.style.left = (Math.random() * 90) + "%"; c.style.top = (top0 + Math.random() * (top1 - top0)) + "%";
+    const sz = [5, 7, 9][Math.floor(Math.random() * 3)];
+    for (let j = 0; j < 4 + Math.random() * 8; j++) { const b = document.createElement("b");
+      b.style.cssText = `left:${Math.floor(Math.random() * 6) * sz}px;top:${Math.floor(Math.random() * 4) * sz}px;--s:${sz}px;--c:${["#c8102e", "#1b1716", "#8a8380", "#c8102e"][j % 4]};--d:${(1 + Math.random() * 3).toFixed(1)}s;animation-delay:-${Math.random() * 3}s`;
+      c.append(b); }
+    box.append(c); }
+}
+sprinkle($("stage"), 7, 12); sprinkle(document.querySelector(".intro"), 4, 4); sprinkle($("cover"), 4, 8, 42); $("cover").querySelectorAll(".note").forEach(n => n.remove());
+$("cover").querySelectorAll(".pix").forEach((c, i) => { c.style.left = (i % 2 ? 74 + Math.random() * 14 : 3 + Math.random() * 12) + "%"; });
+document.querySelector(".lineup").style.position = "relative"; sprinkle(document.querySelector(".lineup"), 3, 10);
+/* ===== ABOUT 頭貼混搭 ===== */
+$("route").innerHTML = ""; { const b = document.createElement("b"); b.textContent = "展場位置："; $("route").append(b, "地圖右上角閃爍的紅點，21 號「智能攝製基地」（LVS 智能拍攝基地），在操場旁。"); }
+const cols = [...document.querySelectorAll("#mix .col")];
+let mixT = 0, mixOn = false, lastLay = 0;
+const VIS = [20, 18, 80, 82]; // 方框裡看得到的範圍（x1, y1, x2, y2，%）
+function cut(){
+  let rs = [[0, 0, 100, 100]];
+  const vis = r => Math.max(0, Math.min(r[2], VIS[2]) - Math.max(r[0], VIS[0])) * Math.max(0, Math.min(r[3], VIS[3]) - Math.max(r[1], VIS[1]));
+  while (rs.length < C.pieces) {
+    rs.sort((p, q) => vis(q) - vis(p)); const r = rs.shift();
+    const x1 = Math.max(r[0], VIS[0]), x2 = Math.min(r[2], VIS[2]), y1 = Math.max(r[1], VIS[1]), y2 = Math.min(r[3], VIS[3]);
+    const horiz = (y2 - y1) * (.6 + Math.random() * .9) > (x2 - x1);
+    const t = .28 + Math.random() * .44;
+    if (horiz) { const y = y1 + (y2 - y1) * t; rs.push([r[0], r[1], r[2], y], [r[0], y, r[2], r[3]]); }
+    else { const x = x1 + (x2 - x1) * t; rs.push([r[0], r[1], x, r[3]], [x, r[1], r[2], r[3]]); }
+  }
+  return rs;
+}
+function fill(piece, p){
+  const im = piece.firstChild, [x, y, x2, y2] = piece._r, w = x2 - x, h = y2 - y;
+  if (im.dataset.src !== p.src) { im.src = p.src; im.dataset.src = p.src; }
+  im.style.width = (100 / w * 100) + "%"; im.style.height = (100 / h * 100) + "%";
+  im.style.left = (-x / w * 100) + "%"; im.style.top = (-y / h * 100) + "%";
+  if (Math.random() < .14) pixURL(p, u => { if (im.dataset.src === p.src) { im.src = u; piece.classList.add("pxl"); } }); else piece.classList.remove("pxl");
+  const dx = Math.random() * 4 - 2, dy = Math.random() * 4 - 2;
+  im.style.transform = `translate(${dx}%,${dy}%)`;
+}
+function layout2(col, rs, picks){
+  const inner = col.firstChild; inner.innerHTML = "";
+  rs.forEach((r, i) => { const d = document.createElement("div"); d.className = "band"; d._r = r;
+    Object.assign(d.style, {left: r[0] + "%", top: r[1] + "%", width: (r[2] - r[0]) + "%", height: (r[3] - r[1]) + "%"});
+    const im = new Image(); im.alt = ""; im.decoding = "async"; d.append(im); inner.append(d); fill(d, picks[i]); });
+}
+const rand = () => ALL[Math.floor(Math.random() * ALL.length)];
+function relayout(){
+  const side = cut(), mid = cut(), sp = side.map(rand), mp = mid.map(rand);
+  layout2(cols[0], side, sp); layout2(cols[2], side, sp); layout2(cols[1], mid, mp); lastLay = Date.now();
+}
+function buildMix(){
+  cols.forEach(col => { col.innerHTML = ""; const inner = document.createElement("div"); inner.className = "inner"; col.append(inner); });
+  relayout();
+}
+function tick(){
+  if (Date.now() - lastLay > C.relayout) return relayout();
+  const n = cols[0].firstChild.children.length, k = Math.floor(Math.random() * n), p = rand();
+  fill(cols[0].firstChild.children[k], p); fill(cols[2].firstChild.children[k], p);
+  const m = cols[1].firstChild.children; fill(m[Math.floor(Math.random() * m.length)], rand());
+}
+const mixIO = new IntersectionObserver(es => { const v = es[0].isIntersecting;
+  if (v && !mixOn) { mixOn = true; mixT = setInterval(tick, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1500 : C.mixSpeed); }
+  if (!v && mixOn) { mixOn = false; clearInterval(mixT); } });
+mixIO.observe($("mix"));
+addEventListener("scroll", () => { const h = document.documentElement; $("prog").style.width = (h.scrollTop / (h.scrollHeight - innerHeight) * 100) + "%"; }, {passive: true});
+}
+</script>
+</body>
+</html>
