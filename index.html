@@ -41,6 +41,9 @@ window.CONFIG = {
   // 頭貼在 ABOUT 裡放大顯示臉部；要調整取景改 .mix .inner 的 width / left / top
   venueText: "展場介紹（之後補上）",
   calStart: "20270104T130000", calEnd: "20270104T170000",
+  // 依序編號（Supabase）：填 Project URL 與 Publishable/anon key；留空 = 隨機號碼
+  supabase: { url: "https://fqeabvfzvdpaiigkawgd.supabase.co", key: "sb_publishable_LtG2XzLrKPhbx9-ED40pTQ_xklAh5PV" },
+  // （備用）Google Apps Script 網址 .../exec
   submitUrl: "",
   // 寄信（EmailJS）：照 README「寄信設定」填這三個值就會真的寄出；留空則不寄。
   emailjs: { publicKey: "4gl8aSYRu7XxmAhoQ", serviceId: "service_mxeuo4l", templateId: "template_ejkgbkm" },
@@ -574,16 +577,29 @@ function ticketNo(name){
 // 寄出邀請函信件（EmailJS）。信件樣式與文案在 EmailJS 後台的範本裡（範本原稿：email-template.html）。
 function toast(t, ms = 4200){ let el = $("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.append(el); }
   el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), ms); }
+// 依序票號：向 Google 試算表（CONFIG.submitUrl）領號，同一信箱永遠同一號；連不上時改用隨機號碼
+async function serialNo(name, email){
+  const S = C.supabase || {};
+  if (S.url && S.key || C.submitUrl) try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 12000);
+    const r = S.url && S.key
+      ? await fetch(S.url.replace(/\/+$/, "") + "/rest/v1/rpc/get_ticket", {method: "POST", signal: ctl.signal,
+          headers: {"apikey": S.key, "Content-Type": "application/json"}, body: JSON.stringify({p_email: email, p_name: name})})
+      : await fetch(C.submitUrl + "?name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email), {signal: ctl.signal});
+    clearTimeout(tm); let j = await r.json(); if (typeof j === "string") j = {no: j};
+    if (j && /^\d{1,5}$/.test(j.no)) { const n = String(j.no).padStart(4, "0"); store.set("inv_no", n); store.set("inv_no_name", name); txt("tkNo", "No." + n); return n; }
+  } catch (e) {}
+  return ticketNo(name);
+}
 function mail(name, email, p){
   const E = C.emailjs || {};
   if (!E.publicKey || !E.serviceId || !E.templateId || !window.emailjs) { toast("（預覽）寄信功能尚未設定"); return; }
-  const no = ticketNo(name);
   toast("正在寄送邀請函到 " + email + " …", 8000);
-  emailjs.send(E.serviceId, E.templateId, {
+  serialNo(name, email).then(no => emailjs.send(E.serviceId, E.templateId, {
     to_name: name, to_email: email, site_link: inviteLink(name), invite_link: ticketLink(name, no), plan: {go: "會到場", later: "稍後再看", no: "不克出席"}[p] || "",
     ticket_no: no,
     exhibition: "歪果 Why Go?", dates: C.dateShort, place: C.place, address: C.address
-  }, { publicKey: E.publicKey })
+  }, { publicKey: E.publicKey }))
   .then(() => { toast("邀請函已寄到 " + email + "，記得查看信箱（也可能在垃圾郵件）"); if (!$("later").hidden) txt("laterMsg", "邀請函已寄到 " + email + "（沒看到請找找垃圾郵件）。有空時點信裡的「開啟我的邀請函」就能回來。也可以先加入行事曆提醒自己。"); })
   .catch(() => toast("寄信失敗，請稍後再試；邀請函內容仍可在本頁查看"));
 }
