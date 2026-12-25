@@ -25,3 +25,8 @@
 - `ticket/` 是切水果的專屬邀請函，和主網站一起上傳到 Netlify 即可（整個 invitation-v2 資料夾拖進 Netlify Drop）。
 - 信件裡：名字 → `{{site_link}}`（主網站 ?name=），按鈕 → `{{invite_link}}`（ticket/?name=姓名&no=票號）。
 - 若專屬邀請函放在別的網址，把 CONFIG.ticketUrl 填成那個網址（結尾不用加 ?name）。
+
+## 依序票號（Supabase）
+- 在 Supabase 新專案的 SQL Editor 執行 supabase.sql 一次。
+- 把 Project URL 與 Publishable key（或 anon key）填進 CONFIG.supabase。
+- 名單在 Table Editor → tickets。免費專案一週沒人使用會暫停，到後台按 Restore 即可；暫停期間網站自動改用隨機號碼。
