@@ -22,7 +22,7 @@ window.CONFIG = {
   address: "臺北市文山區試院里木柵路一段17巷1號",
   map:     "https://maps.app.goo.gl/eDw9RCqcxm8uWuGC7",
   boom:    "切到炸彈了！",
-  check:   "入場時請出示此圖片",             // 印在儲存的圖片下方
+  check:   "",             // 印在儲存的圖片下方
   saveTip: "沒有自動儲存的話，長按圖片即可存下",
   bombRate: .5                           // 每一輪出現炸彈的機率 0–1（剛爆炸完的下一輪不會有）
 };
@@ -488,7 +488,7 @@ const art = src => new Promise(r => { const i = new Image(); i.onload = () => r(
 try { window.claude && claude.use && claude.use("downloads").then(d => { dl = d; }, () => {}); } catch (e) {}
 async function paint(){
   const key = guest.name + guest.no; if (shot && shot.key === key) return shot;
-  const c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = 1660, x = 60, y = 90, cw = 960, ch = 1390, L = x + 64, F = '"Noto Sans TC",system-ui,sans-serif';
+  const c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = C.check ? 1660 : 1570, x = 60, y = 90, cw = 960, ch = 1390, L = x + 64, F = '"Noto Sans TC",system-ui,sans-serif';
   try { await Promise.race([Promise.all(["900 60px", "500 40px", "400 40px"].map(f => document.fonts.load(f + ' "Noto Sans TC"', guest.name + C.message + C.place + C.address + C.event.join("") + "入場時請出示此圖片")).concat(document.fonts.load("italic 800 40px Archivo"))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   const [logo, dept] = await Promise.all([art(LOGO), art(DEPT)]);
   const text = (t, px, py, font, col, a = 1, ls = 0) => { g.globalAlpha = a; g.font = font; g.fillStyle = col; if ("letterSpacing" in g) g.letterSpacing = ls + "px"; g.fillText(t, px, py); g.globalAlpha = 1; };
@@ -512,7 +512,7 @@ async function paint(){
   lab("PLACE", L, ey + 188); text(C.place, L, ey + 244, "400 40px " + F, "#fff"); text(C.address, L, ey + 298, "400 33px " + F, "#fff", .85);
   text("No." + guest.no, L, y + ch - 62, 'italic 800 56px Archivo,sans-serif', "#fff");
   if (dept) { g.globalAlpha = .75; g.drawImage(dept, x + cw - 64 - 196, y + ch - 62 - 74, 196, 196 * dept.height / dept.width); g.globalAlpha = 1; }
-  g.textAlign = "center"; text(C.check, w / 2, y + ch + 92, "500 36px " + F, INK);
+  if (C.check) g.textAlign = "center", text(C.check, w / 2, y + ch + 92, "500 36px " + F, INK);
   const url = c.toDataURL("image/png"), blob = await new Promise(r => c.toBlob(r, "image/png"));
   return shot = {key, url, blob, file: "WhyGo-invitation-No" + guest.no + ".png"};
 }
